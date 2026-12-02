@@ -82,30 +82,51 @@
     targets.forEach(reveal);
   }
 
-  /* ---------- Этапы: зацикленная подсветка 1 → 2 → 3 → 4 ---------- */
+  /* ---------- Этапы: плавное заполнение линии 1 → 2 → 3 → 4 по кругу ---------- */
   const steps = document.getElementById('steps');
   const items = [...steps.children];
-  let si = 0, stepTimer = null;
-  const showStep = () => {
-    steps.style.setProperty('--p', si / (items.length - 1));
+  const nums = items.map(el => el.querySelector('.step-n'));
+  const FILL = 5200, HOLD = 1200, FADE = 900, CYCLE = FILL + HOLD + FADE;
+  let marks = items.map((_, k) => k / (items.length - 1));
+  const measure = () => {
+    const vertical = matchMedia('(max-width: 640px)').matches;
+    const sr = steps.getBoundingClientRect();
+    const c = nums.map(n => {
+      const r = n.getBoundingClientRect();
+      return vertical ? r.top + r.height / 2 - sr.top : r.left + r.width / 2 - sr.left;
+    });
+    const len = c[c.length - 1] - c[0];
+    if (len <= 0) return;
+    steps.style.setProperty('--s', c[0] + 'px');
+    steps.style.setProperty('--l', len + 'px');
+    marks = c.map(v => (v - c[0]) / len);
+  };
+  const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+  const paint = (p, fading) => {
+    steps.style.setProperty('--p', p.toFixed(4));
+    steps.classList.toggle('fade', fading);
+    let cur = -1;
+    marks.forEach((m, k) => { if (!fading && p >= m - .002) cur = k; });
     items.forEach((el, k) => {
-      el.classList.toggle('on', k <= si);
-      el.classList.toggle('cur', k === si);
+      el.classList.toggle('on', k <= cur);
+      el.classList.toggle('cur', k === cur);
     });
   };
-  const runSteps = () => {
-    if (stepTimer) return;
-    showStep();
-    stepTimer = setInterval(() => {
-      si = (si + 1) % items.length;
-      showStep();
-    }, 1500);
+  let raf = null, t0s = 0;
+  const loop = (now) => {
+    const t = (now - t0s) % CYCLE;
+    if (t < FILL) paint(ease(t / FILL), false);
+    else if (t < FILL + HOLD) paint(1, false);
+    else paint(1, true);
+    raf = requestAnimationFrame(loop);
   };
-  const stopSteps = () => { clearInterval(stepTimer); stepTimer = null; };
+  const runSteps = () => { if (raf) return; measure(); t0s = performance.now(); raf = requestAnimationFrame(loop); };
+  const stopSteps = () => { cancelAnimationFrame(raf); raf = null; };
+  addEventListener('resize', measure);
   if (reduce || !('IntersectionObserver' in window)) {
-    si = items.length - 1; showStep();
+    measure(); paint(1, false);
   } else {
-    new IntersectionObserver(([e]) => e.isIntersecting ? runSteps() : stopSteps(), { threshold: .3 }).observe(steps);
+    new IntersectionObserver(([e]) => e.isIntersecting ? runSteps() : stopSteps(), { threshold: .2 }).observe(steps);
   }
 
   /* ---------- Слайдер отзывов ---------- */
