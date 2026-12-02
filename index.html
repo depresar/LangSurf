@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LangSurf — Лина Штельмах</title>
+<meta name="description" content="Онлайн-занятия английским с Линой Штельмах: индивидуально, в паре и в книжном клубе.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap&subset=cyrillic" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+
+<!-- ПРЕЛОАДЕР -->
+<div class="pl" id="pl" aria-hidden="true">
+  <div class="pl-in">
+    <div class="pl-word"><span>L</span><span>A</span><span>N</span><span>G</span><span>S</span><span>U</span><span>R</span><span>F</span></div>
+    <svg class="pl-wave" viewBox="0 0 320 40" preserveAspectRatio="none"><path d="M0 20 Q20 4 40 20 T80 20 T120 20 T160 20 T200 20 T240 20 T280 20 T320 20"/></svg>
+    <div class="pl-num"><span id="plNum">0</span>%</div>
+  </div>
+</div>
+
+<!-- ШАПКА -->
+<header class="hd" id="hd">
+  <div class="hd-bar">
+    <a href="#top" class="logo">LangSurf</a>
+    <nav class="nav" id="nav">
+      <a href="#about">Обо мне</a>
+      <a href="#teacher">Ученикам</a>
+      <a href="#directions">Преподавателям</a>
+      <a href="#pricing">Книжный клуб</a>
+      <a href="#contact">Контакты</a>
+      <a href="#contact" class="btn btn-sm nav-cta"><i class="dot"></i>Связаться со мной</a>
+    </nav>
+    <a href="#contact" class="btn btn-sm hd-cta"><i class="dot"></i>Связаться со мной</a>
+    <button class="burger" id="burger" aria-label="Меню" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero panel-top">
+  <div class="wrap hero-grid">
+    <div class="hero-txt">
+      <p class="hero-kicker" data-h style="--d:.05s">Лина Штельмах · преподаватель английского и методист</p>
+      <h1 data-h style="--d:.15s">Эффективные и&nbsp;комфортные онлайн-занятия английским под&nbsp;<em>ваши&nbsp;цели<svg viewBox="0 0 300 20" preserveAspectRatio="none"><path d="M3 14 Q40 4 80 12 T160 11 T240 10 T297 8"/></svg></em></h1>
+      <p class="lead" data-h style="--d:.3s">Разговорная практика с первого урока, понятные объяснения без перегруза и&nbsp;заметный прогресс уже через несколько недель.</p>
+      <div class="hero-btns" data-h style="--d:.4s">
+        <a href="#contact" class="btn btn-lg">Записаться на урок</a>
+        <a href="#directions" class="link-arrow">Смотреть направления <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <ul class="stats" data-h style="--d:.5s">
+        <li><b><span data-count="7">7</span>+</b><span>лет опыта преподавания</span></li>
+        <li><b><span data-count="50">50</span>+</b><span>консультаций для репетиторов</span></li>
+        <li><b><span data-count="150">150</span>+</b><span>довольных учеников</span></li>
+      </ul>
+    </div>
+    <div class="hero-pic" data-h style="--d:.25s">
+      <div class="arch"></div>
+      <svg class="hero-waves" viewBox="0 0 400 120" preserveAspectRatio="none"><path d="M0 60 Q50 20 100 60 T200 60 T300 60 T400 60"/><path d="M0 90 Q50 50 100 90 T200 90 T300 90 T400 90"/></svg>
+      <img src="assets/img/lina-tkt.webp" alt="Лина с учебником TKT" class="hero-photo" width="700" height="876">
+      <div class="chip chip-a"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg>CELTA · TKT · C1</div>
+      <div class="bubble">
+        <img src="assets/img/memoji.jpg" alt="" width="44" height="44">
+        <p>«Стала увереннее говорить и лучше понимать язык. Видно реальный прогресс!»</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- БЕГУЩАЯ СТРОКА -->
+<div class="marquee" aria-hidden="true">
+  <div class="mq-track">
+    <span>Speaking</span><i>✦</i><span>Уровни A2 — B2</span><i>✦</i><span>Cambridge Exams</span><i>✦</i><span>Book club</span><i>✦</i><span>Без языкового барьера</span><i>✦</i><span>Онлайн в Zoom</span><i>✦</i>
+    <span>Speaking</span><i>✦</i><span>Уровни A2 — B2</span><i>✦</i><span>Cambridge Exams</span><i>✦</i><span>Book club</span><i>✦</i><span>Без языкового барьера</span><i>✦</i><span>Онлайн в Zoom</span><i>✦</i>
+  </div>
+</div>
+
+<!-- НАПРАВЛЕНИЯ -->
+<section class="sec" id="directions">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h2" data-r>Направления</h2>
+      <p class="sec-note" data-r>Три формата — выберите тот, что подходит под ваши задачи</p>
+    </div>
+    <div class="dirs">
+      <a href="#teacher" class="dir" data-r>
+        <div class="dir-top"><span class="dir-n">01</span><h3>Онлайн-занятия английским</h3></div>
+        <p>Индивидуально или в паре, от A2 до B2</p>
+        <div class="dir-pic dir-pic-lessons"><img src="assets/img/lessons.webp" alt="Материалы урока на онлайн-доске" loading="lazy" width="1000" height="598"></div>
+        <span class="arrow"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+      </a>
+      <a href="#contact" class="dir" data-r style="--d:.1s">
+        <div class="dir-top"><span class="dir-n">02</span><h3>Консультации для преподавателей</h3></div>
+        <p>Методика, планирование, подготовка к TKT и CELTA</p>
+        <div class="dir-pic dir-pic-plan">
+          <div class="plan">
+            <div class="plan-h"><b>Lesson plan</b><span>B1 · Speaking</span></div>
+            <div class="plan-row"><i></i>Lead-in · 5 min</div>
+            <div class="plan-row"><i></i>Context &amp; vocabulary</div>
+            <div class="plan-row"><i></i>Controlled practice</div>
+            <div class="plan-row"><i class="off"></i>Freer speaking · 15 min</div>
+            <div class="plan-tags"><span>TKT</span><span>TKT YL</span><span>CELTA</span></div>
+          </div>
+        </div>
+        <span class="arrow"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+      </a>
+      <a href="#pricing" class="dir" data-r style="--d:.2s">
+        <div class="dir-top"><span class="dir-n">03</span><h3>Книжный клуб</h3></div>
+        <p>Читаем и обсуждаем книги на английском</p>
+        <div class="dir-pic dir-pic-books">
+          <img src="assets/img/book-solarbones.jpg" alt="Solar Bones" class="bk bk1" loading="lazy">
+          <img src="assets/img/book-bigmagic.jpg" alt="Big Magic" class="bk bk2" loading="lazy">
+          <img src="assets/img/book-eatpraylove.jpg" alt="Eat Pray Love" class="bk bk3" loading="lazy">
+          <img src="assets/img/book-alchemist.jpg" alt="The Alchemist" class="bk bk4" loading="lazy">
+        </div>
+        <span class="arrow"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ОБО МНЕ -->
+<section class="sec" id="about">
+  <div class="wrap">
+    <h2 class="h2" data-r>Обо мне</h2>
+    <div class="about">
+      <div class="about-txt" data-r>
+        <p class="about-hi">Привет, меня зовут Лина!</p>
+        <p class="about-role">Я преподаватель английского и методист</p>
+        <p>Считаю, что английский язык — это не просто предмет в школе, а средство общения. Поэтому на своих занятиях уделяю особое внимание разговорной практике и создаю комфортное и безопасное пространство, чтобы вы заговорили.</p>
+        <div class="about-follow">
+          <p>Оставайтесь со мной, если хотите знать больше о языке и преподавании</p>
+          <svg class="scribble" viewBox="0 0 260 90"><path d="M10 6 C 30 90, 140 96, 220 52"/><path d="M206 46 L222 51 L212 64"/></svg>
+          <div class="socials">
+            <a href="#" aria-label="Telegram" class="soc"><svg viewBox="0 0 24 24"><path d="M21.5 4.3L2.9 11.4c-1.2.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.8.8.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.8-1.3-1.5zM8.6 14l9.2-5.8c.4-.3.8-.1.5.2l-7.6 6.9-.3 3.2z"/></svg></a>
+            <a href="#" aria-label="Instagram*" class="soc"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2"/></svg></a>
+          </div>
+        </div>
+      </div>
+      <figure class="about-photo" data-r style="--d:.1s"><img src="assets/img/lina-about.jpg" alt="Лина Штельмах" loading="lazy" width="900" height="675"></figure>
+      <ul class="creds" data-r style="--d:.2s">
+        <li class="cred-wide"><b>УрФУ</b><span>Высшее лингвистическое образование — УрФУ им. Б.&nbsp;Н.&nbsp;Ельцина, «Фундаментальная и прикладная лингвистика»</span></li>
+        <li><b>7 лет</b><span>преподаю английский язык</span></li>
+        <li><b>C1</b><span>уровень владения языком</span></li>
+        <li><b>CELTA</b><span>сертифицированный методист по стандартам CELTA</span></li>
+        <li><b>TKT</b><span>квалификация подтверждена экзаменами TKT и TKT YL</span></li>
+        <li><b>FCE</b><span>сдавала международные экзамены Preliminary и FCE</span></li>
+        <li><b>Kids</b><span>готовила детей к Cambridge Exams (Starters, Flyers, KEY, Preliminary) — сдали на высокие баллы</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Я КАК ПРЕПОДАВАТЕЛЬ -->
+<section class="panel blue" id="teacher">
+  <div class="wrap">
+    <h2 class="h2" data-r>Я как преподаватель</h2>
+    <div class="cards3">
+      <div class="card" data-r><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h11v8H8l-4 3zM9 15v2h7l4 3V9h-3"/></svg></span><p>Работаю по коммуникативной методике — большую часть занятия говорят ученики</p></div>
+      <div class="card" data-r style="--d:.08s"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 4-8 4-8-4zM4 12l8 4 8-4M4 17l8 4 8-4"/></svg></span><p>Комбинирую различные подходы для лучшего усвоения материала</p></div>
+      <div class="card" data-r style="--d:.16s"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".6"/></svg></span><p>Адаптирую занятия под цели и интересы каждого ученика</p></div>
+    </div>
+
+    <h3 class="h3" data-r>С какими запросами я работаю</h3>
+    <div class="cards3">
+      <div class="card" data-r><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></span><p><b>Уровни от A2 до B2</b>Помогу дойти до уверенного среднего уровня</p></div>
+      <div class="card" data-r style="--d:.08s"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3a4 4 0 014 4v4a4 4 0 01-8 0V7a4 4 0 014-4zM5 11a7 7 0 0014 0M12 18v3"/></svg></span><p><b>Языковой барьер</b>Заговорить на английском без страха</p></div>
+      <div class="card" data-r style="--d:.16s"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 9l9-5 9 5-9 5zM7 11v5c0 1.5 2.5 3 5 3s5-1.5 5-3v-5M21 9v6"/></svg></span><p><b>Учёба, работа, экзамены</b>Английский под конкретную задачу</p></div>
+    </div>
+
+    <div class="center" data-r><a href="#contact" class="btn btn-lg">Записаться на пробное занятие</a></div>
+
+    <h3 class="h3" data-r>Как строится работа</h3>
+    <ol class="steps" id="steps">
+      <li class="step" data-r>
+        <span class="step-n">1</span>
+        <div class="step-pic"><span class="mini-btn">Записаться на урок</span></div>
+        <p>Записываетесь на пробное занятие-консультацию</p>
+      </li>
+      <li class="step" data-r style="--d:.1s">
+        <span class="step-n">2</span>
+        <div class="step-pic"><span class="app app-zoom"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="12" height="10" rx="2"/><path d="M15 11l6-3v8l-6-3z"/></svg></span><span class="app app-board"><svg viewBox="0 0 24 24"><path d="M7 4l-3 16M12 4l-3 16M17 4l-3 16M21 4l-3 16"/></svg></span></div>
+        <p>Созваниваемся в Zoom: провожу демо-урок и показываю, как проходят занятия</p>
+      </li>
+      <li class="step" data-r style="--d:.2s">
+        <span class="step-n">3</span>
+        <div class="step-pic"><span class="app app-line"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 2 3.1-.3.7 3 2.6 1.8-1.2 2.9 1.2 2.9-2.6 1.8-.7 3-3.1-.3L12 22l-2.4-2-3.1.3-.7-3-2.6-1.8 1.2-2.9-1.2-2.9 2.6-1.8.7-3 3.1.3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span></div>
+        <p>Даю feedback по уровню языка и рекомендации по дальнейшему изучению</p>
+      </li>
+      <li class="step" data-r style="--d:.3s">
+        <span class="step-n">4</span>
+        <div class="step-pic"><span class="app app-line"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg></span></div>
+        <p>Договариваемся о расписании, подбираем комфортный темп и формат под ваши цели</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- СТОИМОСТЬ -->
+<section class="sec" id="pricing">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h2" data-r>Стоимость</h2>
+      <p class="sec-note" data-r>Первое занятие-консультация помогает определить уровень и подобрать формат</p>
+    </div>
+    <div class="prices">
+      <div class="price" data-r>
+        <div class="price-h"><span class="ic ic-y"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span><h3>Индивидуально</h3></div>
+        <ul class="checks"><li>Персональный подход</li><li>Адаптация под ваши цели</li><li>Гибкое расписание</li></ul>
+        <div class="price-v"><span>1 час</span><b>2 000 ₽</b></div>
+        <a href="#contact" class="btn">Записаться на урок</a>
+      </div>
+      <div class="price" data-r style="--d:.1s">
+        <div class="price-h"><span class="ic ic-y"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5M16 14.5c3 0 6 1.5 6 4.5"/></svg></span><h3>В паре / группе</h3></div>
+        <ul class="checks"><li>Практика языка с другими людьми</li><li>Занятия в узком кругу</li><li>Весёлое времяпрепровождение</li></ul>
+        <div class="price-v"><span>1 час</span><b>1 200 ₽</b></div>
+        <a href="#contact" class="btn">Записаться на урок</a>
+      </div>
+      <div class="price" data-r style="--d:.2s">
+        <div class="price-h"><span class="ic ic-y"><svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3zM5 17a3 3 0 013-3h11"/></svg></span><h3>Книжный клуб</h3></div>
+        <ul class="checks"><li>Расширение словарного запаса</li><li>Дополнительная практика языка</li><li>Комьюнити единомышленников</li></ul>
+        <div class="price-v"><span>1 час</span><b>1 499 ₽<small>/мес</small></b></div>
+        <a href="#contact" class="btn">Вступить в клуб</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ОТЗЫВЫ -->
+<section class="panel blue" id="reviews">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h2" data-r>Отзывы</h2>
+      <div class="rv-nav" data-r>
+        <button class="circ" id="rvPrev" aria-label="Предыдущий отзыв"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+        <button class="circ" id="rvNext" aria-label="Следующий отзыв"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+    <div class="rv-track" id="rvTrack" data-r>
+      <article class="rv">
+        <div class="rv-who"><img src="assets/img/review-yana.jpg" alt="" width="64" height="64" loading="lazy"><div><b>@yana.yana</b><span class="stars">★★★★★</span></div></div>
+        <p>Лина — отличный репетитор по английскому 😍</p>
+        <p>Объясняет понятно и спокойно, всегда поддерживает и мотивирует говорить 🥰</p>
+        <p>Занятия проходят легко, без стресса, при этом есть реальный прогресс. Очень приятно и комфортно учиться 💘</p>
+      </article>
+      <article class="rv">
+        <div class="rv-who"><img src="assets/img/memoji.jpg" alt="" width="64" height="64" loading="lazy"><div><b>Ученица Лины</b><span class="stars">★★★★★</span></div></div>
+        <p>Занимаюсь английским с Линой несколько месяцев — стала увереннее говорить и лучше понимать язык.</p>
+        <p>Объясняет понятно, без перегруза, занятия проходят легко и по делу. Видно реальный прогресс, рекомендую!</p>
+      </article>
+    </div>
+    <div class="rv-dots" id="rvDots"></div>
+  </div>
+</section>
+
+<!-- КОНТАКТЫ / ФИНАЛЬНЫЙ CTA -->
+<section class="sec" id="contact">
+  <div class="wrap">
+    <div class="cta" data-r>
+      <div class="cta-txt">
+        <h2 class="h2">Начнём с пробного занятия</h2>
+        <p>Расскажите о своих целях — подберу формат, темп и программу. На консультации определим ваш уровень и составим план.</p>
+      </div>
+      <div class="cta-btns">
+        <a href="#" class="btn btn-lg"><svg viewBox="0 0 24 24" class="tg"><path d="M21.5 4.3L2.9 11.4c-1.2.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.8.8.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.8-1.3-1.5z"/></svg>Написать в Telegram</a>
+        <a href="#" class="btn-ghost">Instagram*</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ФУТЕР -->
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft-grid">
+      <div class="ft-col">
+        <p>Штельмах Лина Анатольевна</p>
+        <a href="#">Политика конфиденциальности</a>
+        <div class="ft-soc">
+          <a href="#contact" class="btn btn-sm"><i class="dot"></i>Связаться со мной</a>
+          <a href="#" aria-label="Telegram" class="soc"><svg viewBox="0 0 24 24"><path d="M21.5 4.3L2.9 11.4c-1.2.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.8.8.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.8-1.3-1.5zM8.6 14l9.2-5.8c.4-.3.8-.1.5.2l-7.6 6.9-.3 3.2z"/></svg></a>
+          <a href="#" aria-label="Instagram*" class="soc"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2"/></svg></a>
+        </div>
+      </div>
+      <nav class="ft-nav"><a href="#about">Обо мне</a><a href="#teacher">Ученикам</a><a href="#directions">Преподавателям</a><a href="#pricing">Книжный клуб</a></nav>
+    </div>
+    <p class="ft-note">*Компания Meta Platforms Inc. (признана экстремистской организацией на территории Российской Федерации) и принадлежащие ей социальные сети Facebook и Instagram запрещены в РФ.</p>
+  </div>
+  <div class="ft-word" id="ftWord" aria-hidden="true"><span>L</span><span>A</span><span>N</span><span>G</span><span>S</span><span>U</span><span>R</span><span>F</span></div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
