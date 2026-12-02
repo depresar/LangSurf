@@ -338,10 +338,10 @@ h1 em{font:italic 400 1.12em/1 var(--serif);color:var(--y);letter-spacing:0;whit
   .hero-kicker{display:none}
   h1{font-size:clamp(24px,6.8vw,30px);line-height:1.12}
   .lead{font-size:14px;margin-top:10px;line-height:1.5}
-  .hero-btns{margin-top:16px;gap:12px}
+  .hero-btns{margin-top:18px;gap:12px}
   .hero-btns .btn{width:100%;padding:16px 20px;font-size:13px}
   .link-arrow{font-size:13px}
-  .hero-pic{order:1;flex:1;height:auto;min-height:240px;max-width:270px;margin:14px auto 0}
+  .hero-pic{order:-2;flex:1;height:auto;min-height:240px;max-width:270px;margin:0 auto}
   .arch{left:4%;right:4%;top:16px}
   .hero-photo{height:96%}
   .chip{top:20px;right:-26px;font-size:10px;padding:8px 10px}
@@ -349,7 +349,7 @@ h1 em{font:italic 400 1.12em/1 var(--serif);color:var(--y);letter-spacing:0;whit
   .bubble{left:-40px;bottom:14px;max-width:190px;padding:9px 10px;gap:8px}
   .bubble img{width:28px;height:28px}
   .bubble p{font-size:10.5px}
-  .stats{order:2;margin-top:0;max-width:none}
+  .stats{order:-1;margin:0 0 22px;max-width:none}
   .stats li{padding:12px 6px 0 0}
   .stats li+li{padding-left:10px}
   .stats b{font-size:22px}
