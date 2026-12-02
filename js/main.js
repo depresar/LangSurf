@@ -6,16 +6,15 @@
   /* ---------- Прелоадер ---------- */
   const pl = document.getElementById('pl');
   const plNum = document.getElementById('plNum');
-  const minTime = reduce ? 200 : 1700;
+  const minTime = reduce ? 200 : 1500;
   const t0 = performance.now();
   let pageReady = document.readyState === 'complete';
   let finished = false;
-  window.addEventListener('load', () => { pageReady = true; });
+  addEventListener('load', () => { pageReady = true; });
 
   const tick = (now) => {
     const p = Math.min(1, (now - t0) / minTime);
-    const shown = pageReady ? p : Math.min(p, .9);
-    plNum.textContent = Math.round(shown * 100);
+    plNum.textContent = Math.round((pageReady ? p : Math.min(p, .9)) * 100);
     if (p >= 1 && pageReady) return finish();
     requestAnimationFrame(tick);
   };
@@ -25,27 +24,29 @@
     plNum.textContent = '100';
     pl.classList.add('done');
     root.classList.add('loaded');
-    setTimeout(() => { pl.hidden = true; }, 1100);
-    startCounters();
+    setTimeout(() => { pl.hidden = true; }, 1000);
+    // цифры в hero стартуют, когда блок уже выехал
+    setTimeout(() => document.querySelectorAll('.hero [data-count]').forEach(countUp), reduce ? 0 : 1100);
   };
   requestAnimationFrame(tick);
-  setTimeout(finish, 4500); // страховка, если что-то грузится слишком долго
+  setTimeout(finish, 4500);
 
-  /* ---------- Счётчики в hero ---------- */
-  function startCounters() {
-    document.querySelectorAll('[data-count]').forEach((el, i) => {
-      const end = +el.dataset.count;
-      if (reduce) { el.textContent = end; return; }
-      const dur = 1600, start = performance.now() + 500 + i * 120;
-      el.textContent = '0';
-      const step = (now) => {
-        const p = Math.max(0, Math.min(1, (now - start) / dur));
-        el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3)));
-        if (p < 1) requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step);
-    });
+  /* ---------- Счётчики ---------- */
+  function countUp(el) {
+    if (el.dataset.done) return;
+    el.dataset.done = 1;
+    const end = +el.dataset.count;
+    if (reduce) { el.textContent = end; return; }
+    const dur = 1800, start = performance.now();
+    const step = (now) => {
+      const p = Math.min(1, (now - start) / dur);
+      el.textContent = Math.round(end * (1 - Math.pow(1 - p, 4)));
+      if (p < 1) requestAnimationFrame(step);
+    };
+    el.textContent = '0';
+    requestAnimationFrame(step);
   }
+  if (!reduce) document.querySelectorAll('[data-count]').forEach(el => { el.textContent = '0'; });
 
   /* ---------- Шапка ---------- */
   const hd = document.getElementById('hd');
@@ -63,37 +64,68 @@
   }));
 
   /* ---------- Появление при скролле ---------- */
-  const targets = document.querySelectorAll('[data-r], #steps, #ftWord');
+  const targets = document.querySelectorAll('[data-r], #ftWord, #contact');
+  const reveal = (el) => {
+    el.classList.add(el.id === 'contact' ? 'inview' : 'in');
+    el.querySelectorAll('[data-count]').forEach(countUp);
+  };
   if ('IntersectionObserver' in window && !reduce) {
     const io = new IntersectionObserver((entries) => {
       entries.forEach(e => {
         if (!e.isIntersecting) return;
-        e.target.classList.add(e.target.id === 'steps' ? 'go' : 'in');
+        reveal(e.target);
         io.unobserve(e.target);
       });
-    }, { threshold: .15, rootMargin: '0px 0px -40px 0px' });
+    }, { threshold: .15, rootMargin: '0px 0px -30px 0px' });
     targets.forEach(el => io.observe(el));
   } else {
-    targets.forEach(el => el.classList.add('in', 'go'));
+    targets.forEach(reveal);
+  }
+
+  /* ---------- Этапы: зацикленная подсветка 1 → 2 → 3 → 4 ---------- */
+  const steps = document.getElementById('steps');
+  const items = [...steps.children];
+  let si = 0, stepTimer = null;
+  const showStep = () => {
+    steps.style.setProperty('--p', si / (items.length - 1));
+    items.forEach((el, k) => {
+      el.classList.toggle('on', k <= si);
+      el.classList.toggle('cur', k === si);
+    });
+  };
+  const runSteps = () => {
+    if (stepTimer) return;
+    showStep();
+    stepTimer = setInterval(() => {
+      si = (si + 1) % items.length;
+      showStep();
+    }, 1500);
+  };
+  const stopSteps = () => { clearInterval(stepTimer); stepTimer = null; };
+  if (reduce || !('IntersectionObserver' in window)) {
+    si = items.length - 1; showStep();
+  } else {
+    new IntersectionObserver(([e]) => e.isIntersecting ? runSteps() : stopSteps(), { threshold: .3 }).observe(steps);
   }
 
   /* ---------- Слайдер отзывов ---------- */
   const track = document.getElementById('rvTrack');
-  const slides = [...track.children];
+  const slides = [...track.children].filter(n => n.tagName === 'ARTICLE');
   const dots = document.getElementById('rvDots');
   dots.innerHTML = slides.map((_, i) => `<button aria-label="Отзыв ${i + 1}"></button>`).join('');
   const dotBtns = [...dots.children];
   let cur = 0;
+  const pos = (s) => s.offsetLeft - slides[0].offsetLeft;
   const go = (i) => {
+    const maxScroll = track.scrollWidth - track.clientWidth;
+    if (i > cur && track.scrollLeft >= maxScroll - 4) i = 0;
     cur = (i + slides.length) % slides.length;
-    track.scrollTo({ left: slides[cur].offsetLeft - track.offsetLeft, behavior: reduce ? 'auto' : 'smooth' });
+    track.scrollTo({ left: pos(slides[cur]), behavior: reduce ? 'auto' : 'smooth' });
   };
   const sync = () => {
     const x = track.scrollLeft;
     let best = 0;
-    slides.forEach((s, i) => {
-      if (Math.abs(s.offsetLeft - track.offsetLeft - x) < Math.abs(slides[best].offsetLeft - track.offsetLeft - x)) best = i;
-    });
+    slides.forEach((s, i) => { if (Math.abs(pos(s) - x) < Math.abs(pos(slides[best]) - x)) best = i; });
     cur = best;
     dotBtns.forEach((d, i) => d.classList.toggle('on', i === cur));
   };
@@ -107,4 +139,22 @@
     if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
   });
   sync();
+
+  /* ---------- LANGSURF в подвале — ровно по ширине контента ---------- */
+  const word = document.getElementById('ftWord');
+  const txt = document.getElementById('ftText');
+  const fit = () => {
+    try {
+      const bb = txt.getBBox();
+      // по горизонтали — точная ширина слова, по вертикали — от верха заглавных до базовой линии
+      word.setAttribute('viewBox', `${bb.x} -72 ${bb.width} 77`);
+    } catch (e) {}
+  };
+  fit();
+  addEventListener('resize', fit);
+  addEventListener('load', fit);
+  if (document.fonts) {
+    document.fonts.ready.then(fit);
+    document.fonts.load('500 100px "Playfair Display"', 'LANGSURF').then(fit).catch(() => {});
+  }
 }
